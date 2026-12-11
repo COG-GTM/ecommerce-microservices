@@ -122,8 +122,8 @@ services:
       - "127.0.0.1:8761:8761"
     environment:
       - SERVER_PORT=8761
-      - EUREKA_USERNAME=${EUREKA_USERNAME:?set EUREKA_USERNAME for the Eureka registry}
-      - EUREKA_PASSWORD=${EUREKA_PASSWORD:?set EUREKA_PASSWORD for the Eureka registry}
+      - EUREKA_USERNAME=${EUREKA_USERNAME}
+      - EUREKA_PASSWORD=${EUREKA_PASSWORD}
       - MANAGEMENT_ZIPKIN_TRACING_ENDPOINT=http://zipkin:9411/api/v2/spans
     depends_on:
       - zipkin
