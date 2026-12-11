@@ -172,13 +172,19 @@ With a focus on scalability, resilience, and real-time interaction, Micro Market
    cd ecommerce-microservices
    ```
 
-2. Start the containers:
+2. Set the Eureka registry credentials (required; the discovery server rejects unauthenticated requests and every service registers with them). Use a URL-safe username and password (no `@`, `:` or `/`), since both are embedded in the Eureka service URL:
+   ```shell
+   export EUREKA_USERNAME=eureka-client
+   export EUREKA_PASSWORD="$(openssl rand -hex 24)"
+   ```
+
+3. Start the containers:
    ```shell
    docker compose up -d
    ```
 
 
-3. Confirm that the containers are up and running:
+4. Confirm that the containers are up and running:
    ```shell
    docker ps
    ```
@@ -265,7 +271,7 @@ With a focus on scalability, resilience, and real-time interaction, Micro Market
 
 
 - Eureka Dashboard
-   - Services (Clients) discovered can be viewed on http://localhost:8761/
+   - Services (Clients) discovered can be viewed on http://localhost:8761/ (sign in with `EUREKA_USERNAME` / `EUREKA_PASSWORD`)
     ![Eureka Dashboard](docs/images/outputs/eureka_dashboard.png)
 
 
