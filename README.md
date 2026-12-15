@@ -194,6 +194,8 @@ With a focus on scalability, resilience, and real-time interaction, Micro Market
   - Go to the Realm `spring-boot-microservices-realm`
   - Go to the Client `spring-cloud-client`
   - Go the the 'Credentials' section, and get the 'Client Secret'
+  - Keycloak generates the client secret and realm keys when it imports the realm (the export ships none). The Compose setup keeps them inside the `keycloak` container, so they change whenever that container is recreated: copy the secret again after that. If the 'Client Secret' field is empty, click 'Regenerate'
+  - If your Keycloak imported an older export, it still uses the secret and keys that were committed to this repository: click 'Regenerate' before copying the secret, then under Realm settings → Keys → Providers add new providers and delete the old `rsa-generated`, `rsa-enc-generated`, `hmac-generated` and `aes-generated` ones, then restart `api-gateway` (it caches the keys it fetched), so tokens signed with the old keys are rejected
 
 
 - **Setup Postman Authentication** [Required in the next steps]
@@ -204,7 +206,7 @@ With a focus on scalability, resilience, and real-time interaction, Micro Market
       - Grant Type: `Client Credentials`
       - Access Token URL: `http://keycloak:8080/realms/spring-boot-microservices-realm/protocol/openid-connect/token`
       - Client ID: `spring-cloud-client`
-      - Client Secret: `<client-secret>` (which you copied in the last step from KeyCloak)
+      - Client Secret: `<client-secret>` (the current value you copied in the last step from KeyCloak)
     - Click on "Get New Access Token" and then click "Use Token"
 
     > NOTE: For getting the access token from the keycloak container with the local machine, it is required to add a row with `127.0.0.1 keycloak` in the file: `C:\Windows\System32\drivers\etc\hosts` or `/etc/hosts`  
