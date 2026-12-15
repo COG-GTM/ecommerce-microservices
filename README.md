@@ -194,6 +194,7 @@ With a focus on scalability, resilience, and real-time interaction, Micro Market
   - Go to the Realm `spring-boot-microservices-realm`
   - Go to the Client `spring-cloud-client`
   - Go the the 'Credentials' section, and get the 'Client Secret'
+  - The realm export ships no client secret or realm keys: Keycloak generates both on first import. If the 'Client Secret' field is empty, click 'Regenerate'. A Keycloak that imported an older export still uses the secret and keys that were committed to this repository: regenerate the client secret and rotate the realm keys (Realm settings → Keys → Providers)
 
 
 - **Setup Postman Authentication** [Required in the next steps]
