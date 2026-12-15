@@ -5,18 +5,14 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # Spring Boot minor/major bumps need a matching Spring Cloud release train; upgrade both together by hand.
+      - dependency-name: org.springframework.boot:*
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
     groups:
       maven-minor-patch:
-        update-types:
-          - minor
-          - patch
-  - package-ecosystem: docker-compose
-    directory: /
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
-    groups:
-      docker-compose-minor-patch:
         update-types:
           - minor
           - patch
